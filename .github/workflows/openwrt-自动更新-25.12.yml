@@ -10,7 +10,7 @@
 # See /LICENSE for more information.
 #
 
-name: imm-自动更新
+name: openwrt-自动更新-25.12
 
 env:
   REPO_URL: https://github.com/openwrt/openwrt
