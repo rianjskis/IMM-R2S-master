@@ -18,3 +18,9 @@ a\                set system.@system[-1].zonename='Asia/Shanghai'
 }" package/base-files/files/bin/config_generate
 sed -i '$a /root' package/base-files/files/etc/sysupgrade.conf    # 编译时默认插入root目录,升级时root目录不清空
 sed -i '$a /etc/init.d/pwm-fan' package/base-files/files/etc/sysupgrade.conf
+sed -i '$a /etc/init.d/sing-box' package/base-files/files/etc/sysupgrade.conf
+sed -i '$a /etc/sing-box' package/base-files/files/etc/sysupgrade.conf
+sed -i '$a /usr/bin/sing-box' package/base-files/files/etc/sysupgrade.conf
+sed -i '$a /usr/bin/ddns-go' package/base-files/files/etc/sysupgrade.conf
+sed -i '$a /etc/init.d/ddns-go' package/base-files/files/etc/sysupgrade.conf
+sed -i '$a /etc/ddns-go' package/base-files/files/etc/sysupgrade.conf
