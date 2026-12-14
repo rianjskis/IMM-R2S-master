@@ -24,3 +24,4 @@ sed -i '$a /usr/bin/sing-box' package/base-files/files/etc/sysupgrade.conf
 sed -i '$a /usr/bin/ddns-go' package/base-files/files/etc/sysupgrade.conf
 sed -i '$a /etc/init.d/ddns-go' package/base-files/files/etc/sysupgrade.conf
 sed -i '$a /etc/ddns-go' package/base-files/files/etc/sysupgrade.conf
+sed -i 's/option lang auto/option lang zh_cn/g' feeds/luci/modules/luci-base/root/etc/config/luci   # 设置默认中文
