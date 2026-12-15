@@ -16,6 +16,9 @@ sed -i \
 -e "s/timezone='UTC'/timezone='CST-8'/" \
 -e "s/zonename='UTC'/zonename='Asia\/Shanghai'/" \
 package/base-files/files/bin/config_generate
+
+# 拉取 Argon 主题
+git clone --depth=1 https://github.com/jerrykuku/luci-theme-argon.git package/luci-theme-argon
 sed -i '$a /root' package/base-files/files/etc/sysupgrade.conf    # 编译时默认插入root目录,升级时root目录不清空
 sed -i '$a /etc/init.d/pwm-fan' package/base-files/files/etc/sysupgrade.conf
 sed -i '$a /etc/init.d/sing-box' package/base-files/files/etc/sysupgrade.conf
