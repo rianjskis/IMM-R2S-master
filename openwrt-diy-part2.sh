@@ -28,3 +28,14 @@ sed -i '$a /usr/bin/ddns-go' package/base-files/files/etc/sysupgrade.conf
 sed -i '$a /etc/init.d/ddns-go' package/base-files/files/etc/sysupgrade.conf
 sed -i '$a /etc/ddns-go' package/base-files/files/etc/sysupgrade.conf
 sed -i 's/option lang auto/option lang zh_cn/g' feeds/luci/modules/luci-base/root/etc/config/luci   # 设置默认中文
+# 交换 NanoPi R2S WAN/LAN 接口
+FILE="target/linux/rockchip/armv8/base-files/etc/board.d/02_network"
+
+grep -qF "ucidef_set_interfaces_lan_wan 'eth1' 'eth0'" "$FILE" || {
+    echo "ERROR: Original WAN/LAN configuration not found!"
+    exit 1
+}
+
+sed -i "s/ucidef_set_interfaces_lan_wan 'eth1' 'eth0'/ucidef_set_interfaces_lan_wan 'eth0' 'eth1'/" "$FILE"
+
+echo "NanoPi R2S WAN/LAN interfaces swapped successfully!"
